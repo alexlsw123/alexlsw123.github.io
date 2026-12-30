@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sungwon Lee: ML engineer portfolio</title>
-<meta name="description" content="Projects, research and experience of Sungwon (Alex) Lee, an ML engineer who forecasts apartment-complex load, market price and demand for a VPP, and household tariff tiers.">
+<meta name="description" content="Projects, research and experience of Sungwon (Alex) Lee, an ML engineer who forecasts load for LH apartment complexes, market price and demand for a VPP, and household tariff tiers.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sungwon Lee: ML engineer portfolio">
 <meta property="og:description" content="A load forecast that took R² from 0.842 to 0.884 on the same 68 complexes, and a 4-bit quantization safety paper.">
@@ -728,11 +728,11 @@ footer.closing > .wrap { display: flex; flex-direction: column; justify-content:
 
         <div class="readout">
           <p class="readout__num"><s class="was"><span class="sr">incumbent HGB </span>0.842</s><span class="now"><span class="sr">new model </span>0.884</span></p>
-          <p class="readout__cap">Load forecast R² on the same 68 complexes, incumbent HGB → new model (MAE 3.03 → 2.56 kW)</p>
+          <p class="readout__cap">LH load forecast R² on the same 68 complexes, incumbent HGB → new model (MAE 3.03 → 2.56 kW)</p>
         </div>
 
         <dl class="tb">
-          <div><dt>LD-01</dt><dd>Complex load</dd></div>
+          <div><dt>LH-01</dt><dd>LH complex load</dd></div>
           <div><dt>VPP-01</dt><dd>SMP · demand</dd></div>
           <div><dt>TT-01</dt><dd>Tariff tiers</dd></div>
           <div><dt>Drawn by</dt><dd>Sungwon Lee</dd></div>
@@ -745,7 +745,7 @@ footer.closing > .wrap { display: flex; flex-direction: column; justify-content:
     <div class="wrap">
       <p class="lesson">I studied statistics and build electricity forecasting models that run on the service servers. I compare like with like, distrust good numbers first, and look at the <strong>data</strong> before the model.</p>
       <div class="stats lesson-stats" data-moment="counter-rolls">
-        <div class="stat"><p class="t-stat">77</p><p class="t-small muted">complexes forecast</p></div>
+        <div class="stat"><p class="t-stat">77</p><p class="t-small muted">LH complexes forecast</p></div>
         <div class="stat"><p class="t-stat">16 s</p><p class="t-small muted">a daily run on 8 CPU cores</p></div>
         <div class="stat"><p class="t-stat">2,014</p><p class="t-small muted">Korean–English request pairs in the paper</p></div>
       </div>
@@ -762,7 +762,7 @@ footer.closing > .wrap { display: flex; flex-direction: column; justify-content:
       </div>
       <div class="career">
         <ol class="jobs" reversed>
-          <li><div><b>Herit · Data Scientist</b><span>Alternative military service · apartment load, VPP forecasting, tariff-tier alerts, a VoC AI agent</span></div><span class="num">Jul 2025 – now</span></li>
+          <li><div><b>Herit · Data Scientist</b><span>Alternative military service · LH complex load, VPP forecasting, Raemian tariff-tier alerts, a VoC AI agent</span></div><span class="num">Jul 2025 – now</span></li>
           <li><div><b>Ferveret · DS Intern</b><span>Data-center cooling power forecasting</span></div><span class="num">Sep – Dec 2024</span></li>
           <li><div><b>PwC · Deals Consulting Intern</b><span>M&amp;A contract separation analysis</span></div><span class="num">Jun – Aug 2024</span></li>
           <li><div><b>Carnegie Mellon University</b><span>MS Data Analytics for Science · GPA 4.06</span></div><span class="num">May 2024</span></li>
@@ -772,8 +772,8 @@ footer.closing > .wrap { display: flex; flex-direction: column; justify-content:
           <caption class="sr">Skills by where they were used</caption>
           <thead><tr><th scope="col">Area</th><th scope="col">Tools</th><th scope="col">Used in</th></tr></thead>
           <tbody>
-            <tr><td>Modeling</td><td>PyTorch · TensorFlow 2 · scikit-learn · LightGBM</td><td>Load network and HGB, VPP, tariff tiers</td></tr>
-            <tr><td>Time series</td><td>Quantile regression · Chronos-2 · PatchTST · DeepAR</td><td>Load reference, Jeju SMP, tariff tiers</td></tr>
+            <tr><td>Modeling</td><td>PyTorch · TensorFlow 2 · scikit-learn · LightGBM</td><td>LH network and HGB, VPP, Raemian</td></tr>
+            <tr><td>Time series</td><td>Quantile regression · Chronos-2 · PatchTST · DeepAR</td><td>LH reference, Jeju SMP, Raemian</td></tr>
             <tr><td>LLM</td><td>vLLM · NVFP4 quantization</td><td>Quantization safety paper</td></tr>
             <tr><td>Data</td><td>pandas · NumPy · SQL · Spark</td><td>Point-in-time panels, 2-year weather backfill</td></tr>
             <tr><td>Production</td><td>Linux · cron · conda / uv</td><td>16 s a day on 8 CPU cores, tiered fallback</td></tr>
@@ -787,10 +787,10 @@ footer.closing > .wrap { display: flex; flex-direction: column; justify-content:
     <div class="wrap">
       <div class="section-head section-head--row">
         <div>
-          <h2 id="load-h">Apartment-complex load and peak forecasting</h2>
+          <h2 id="load-h">LH complex load and peak forecasting</h2>
           <p>Forecasts 24 hours for 77 complexes twice a day (06:00 the day before, 02:00 on the day), trained and served on a Python 3.7, 8-core CPU server.</p>
         </div>
-        <p class="sheet-code" aria-hidden="true"><span>LD-01</span><span>4 / 10</span></p>
+        <p class="sheet-code" aria-hidden="true"><span>LH-01</span><span>4 / 10</span></p>
       </div>
         <figure class="ladder fill" role="img" aria-label="R² by step, 42 complexes, day-ahead, axis from 0.860: full-history cache 0.870, point-in-time data 0.873, weather observation backfill 0.875, forecast backfill 0.882, HGB retrained 0.894, level with Chronos-2 at 0.892.">
           <div class="ladder-body">
@@ -816,7 +816,7 @@ footer.closing > .wrap { display: flex; flex-direction: column; justify-content:
           <h2 id="replay-h">6 complexes replayed: forecasts against actual load</h2>
           <p>Forecasts replayed with the production scripts against that day's load, as a share of each complex's peak.</p>
         </div>
-        <p class="sheet-code" aria-hidden="true"><span>LD-02</span><span>5 / 10</span></p>
+        <p class="sheet-code" aria-hidden="true"><span>LH-02</span><span>5 / 10</span></p>
       </div>
       <figure class="viz fill" data-viz="load">
         <div class="viz-ctl">
@@ -839,7 +839,7 @@ footer.closing > .wrap { display: flex; flex-direction: column; justify-content:
           <h2 id="issues-h">Four problems caught before launch</h2>
           <p>All found by replaying the production path. Struck numbers are before the fix.</p>
         </div>
-        <p class="sheet-code" aria-hidden="true"><span>LD-03</span><span>6 / 10</span></p>
+        <p class="sheet-code" aria-hidden="true"><span>LH-03</span><span>6 / 10</span></p>
       </div>
         <div class="revs">
           <article class="rev">
@@ -922,48 +922,26 @@ footer.closing > .wrap { display: flex; flex-direction: column; justify-content:
     </div>
   </section>
 
-  <section class="section g2" id="tier" aria-labelledby="tier-h">
+  <section class="section" id="tier" aria-labelledby="tier-h">
     <div class="wrap">
-      <div class="group">
       <div class="section-head section-head--row">
         <div>
-          <h2 id="tier-h">Tariff-tier alerts: will this month pass 400&nbsp;kWh?</h2>
-          <p>Deployed in a resident app to warn households in a new complex that this month will pass the 400 kWh tier. The model changes in three phases as the complex's data builds up.</p>
+          <h2 id="tier-h">Raemian One Perla: will this month pass 400&nbsp;kWh?</h2>
+          <p>Deployed in the Homeniq app to warn households before the month passes 400 kWh. The design starts with a GBDT trained on a similar complex, moves to DeepAR after a month of use, then adds household ID embeddings after a year.</p>
         </div>
         <p class="sheet-code" aria-hidden="true"><span>TT-01</span><span>9 / 10</span></p>
       </div>
-        <div class="ob">
-          <ol class="phases">
-            <li><b>GBDT on a similar complex</b><span class="code">Phase I · at move-in</span><span>Floor area, floor, weekday and weather features</span></li>
-            <li><b>DeepAR on one month of use</b><span class="code">Phase II · two months in</span><span>Draws on similar learned patterns</span></li>
-            <li><b>Household ID embedding</b><span class="code">Phase III · one year in</span><span>Learns each household's own cycle</span></li>
-          </ol>
-          <figure class="fig">
-            <h3>Share called right on 400 kWh</h3>
-            <div class="bars bars--pairs" role="img" aria-label="Accuracy on reaching 400 kWh, arithmetic mean vs DeepAR: Nov 1 74% and 79%, Nov 7 80% and 81%, Dec 1 64% and 75%, Dec 7 76% and 78%.">
-              <div class="pair-row"><span class="lab"><span>Forecast on Nov 1</span><span class="num">74% → 79%</span></span><span class="tr tr--base"><i style="--w: 74%"></i></span><span class="tr"><i style="--w: 79%"></i></span></div>
-              <div class="pair-row"><span class="lab"><span>Forecast on Nov 7</span><span class="num">80% → 81%</span></span><span class="tr tr--base"><i style="--w: 80%"></i></span><span class="tr"><i style="--w: 81%"></i></span></div>
-              <div class="pair-row"><span class="lab"><span>Forecast on Dec 1</span><span class="num">64% → 75%</span></span><span class="tr tr--base"><i style="--w: 64%"></i></span><span class="tr"><i style="--w: 75%"></i></span></div>
-              <div class="pair-row"><span class="lab"><span>Forecast on Dec 7</span><span class="num">76% → 78%</span></span><span class="tr tr--base"><i style="--w: 76%"></i></span><span class="tr"><i style="--w: 78%"></i></span></div>
-            </div>
-            <figcaption>Open bars: arithmetic mean; filled: DeepAR. Validated on hourly use of 3,010 households in a comparable complex (Sep 2023 – Aug 2024).</figcaption>
-          </figure>
+      <figure class="viz fill" data-viz="tier">
+        <div class="viz-ctl">
+          <div class="seg" role="group" aria-label="Month" data-seg="mo"><span class="seg__k" aria-hidden="true">Month</span><button type="button" aria-pressed="true" data-v="11">Nov 2023</button><button type="button" aria-pressed="false" data-v="2">Feb 2024</button></div>
+          <label class="range"><span class="seg__k">Day</span><input type="range" min="0" max="30" step="1" value="7" aria-label="Days of use so far"></label>
+          <button type="button" class="play" data-play aria-pressed="false"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 0.5 L9.5 5 L1 9.5 Z"/></svg><span>Play the month</span></button>
+          <p class="viz-read" aria-live="polite"></p>
         </div>
-      </div>
-      <div class="group">
-        <figure class="viz fill" data-viz="tier">
-          <h3 class="viz-h">A month of cumulative use in a comparable complex</h3>
-          <div class="viz-ctl">
-            <div class="seg" role="group" aria-label="Month" data-seg="mo"><span class="seg__k" aria-hidden="true">Month</span><button type="button" aria-pressed="true" data-v="11">Nov 2023</button><button type="button" aria-pressed="false" data-v="2">Feb 2024</button></div>
-            <label class="range"><span class="seg__k">Day</span><input type="range" min="0" max="30" step="1" value="7" aria-label="Days of use so far"></label>
-            <button type="button" class="play" data-play aria-pressed="false"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 0.5 L9.5 5 L1 9.5 Z"/></svg><span>Play the month</span></button>
-            <p class="viz-read" aria-live="polite"></p>
-          </div>
-          <div class="plot" role="img" aria-label="Spread of cumulative monthly use across households"></div>
-          <svg class="xax" aria-hidden="true" focusable="false"></svg>
-          <ul class="viz-key" aria-hidden="true"><li><i class="k-fc"></i>Median household</li><li><i class="k-q50"></i>Middle half</li><li><i class="k-q90"></i>Middle 80%</li><li><i class="k-tier"></i>400 kWh tier</li><li class="viz-key__note">2,580 households in Nov 2023 · 2,959 in Feb 2024, hourly meters</li></ul>
-        </figure>
-      </div>
+        <div class="plot" role="img" aria-label="Spread of cumulative monthly use across households"></div>
+        <svg class="xax" aria-hidden="true" focusable="false"></svg>
+        <ul class="viz-key" aria-hidden="true"><li><i class="k-fc"></i>Median household</li><li><i class="k-q50"></i>Middle half</li><li><i class="k-q90"></i>Middle 80%</li><li><i class="k-tier"></i>400 kWh tier</li><li class="viz-key__note">Measured in a comparable complex: 2,580 households in Nov 2023, 2,959 in Feb 2024</li></ul>
+      </figure>
     </div>
   </section>
 </main>
@@ -985,10 +963,10 @@ footer.closing > .wrap { display: flex; flex-direction: column; justify-content:
       <nav aria-label="Sheet index">
         <ol class="sheet-index">
           <li><a href="#career"><span class="t">Experience and skills <span class="code">C-01</span></span><small>2023 – now</small></a></li>
-          <li><a href="#load"><span class="t">Complex load <span class="code">LD-01</span></span><small>R² 0.842 → 0.884</small></a></li>
+          <li><a href="#load"><span class="t">LH complex load <span class="code">LH-01</span></span><small>R² 0.842 → 0.884</small></a></li>
           <li><a href="#research"><span class="t">Quantization paper <span class="code">R-01</span></span><small>2,014 pairs · first author</small></a></li>
           <li><a href="#vpp"><span class="t">SMP and demand <span class="code">VPP-01</span></span><small>Jeju SMP MAE 9.xx</small></a></li>
-          <li><a href="#tier"><span class="t">Tariff-tier alerts <span class="code">TT-01</span></span><small>Dec 1: 64% → 75%</small></a></li>
+          <li><a href="#tier"><span class="t">Raemian tariff tiers <span class="code">TT-01</span></span><small>1,000+ households</small></a></li>
         </ol>
       </nav>
       <div class="legal"><span>© 2026 Sungwon Lee · revised 2026-12-30 · 10 sheets</span><a href="index.html" lang="ko" hreflang="ko">한국어</a></div>
